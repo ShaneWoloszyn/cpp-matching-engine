@@ -70,6 +70,20 @@ def maybe_cancel(engine, rng, resting, t):
     return n
 
 
+def track_traders(evts, resting, counts, ids=range(MM_ID_START)):
+    """Update `resting` and `counts` from one submit()'s events (trader IDs only)."""
+    for e in evts:
+        counts[e.type.name] += 1
+        if e.order_id not in ids:
+            continue
+        if e.type == ob.EventType.Ack:        # quantity = what's left resting
+            resting[e.order_id] = e.quantity
+        elif e.type == ob.EventType.Fill and e.order_id in resting:
+            resting[e.order_id] -= e.quantity
+            if resting[e.order_id] == 0:
+                del resting[e.order_id]
+
+
 def main():
     rng = random.Random(SEED)
     engine = ob.Engine()
@@ -90,15 +104,7 @@ def main():
         order = make_order(rng, last_mid, next_id, t)
         next_id += 1
 
-        for e in engine.submit(order):
-            counts[e.type.name] += 1
-            if e.type == ob.EventType.Ack:        # quantity = what's left resting
-                resting[e.order_id] = e.quantity
-            elif e.type == ob.EventType.Fill and e.order_id in resting:
-                resting[e.order_id] -= e.quantity
-                if resting[e.order_id] == 0:
-                    del resting[e.order_id]
-
+        track_traders(engine.submit(order), resting, counts)
         counts["Cancel"] += maybe_cancel(engine, rng, resting, t)
         mids.append(get_mid(engine))
 
