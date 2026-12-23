@@ -9,6 +9,7 @@ from stable_baselines3 import PPO
 
 from mm_env import MarketMakingEnv, INV_SCALE
 from train_ppo import MODEL_PATH
+from avellaneda_stoikov import as_policy, BEST_GAMMA
 
 SEEDS = range(100, 150)  # training started at seed 0; these markets are new to the agent
 
@@ -34,6 +35,7 @@ def main():
     model = PPO.load(MODEL_PATH)
     policies = {
         "PPO":           lambda obs: model.predict(obs, deterministic=True)[0],
+        "A-S":           as_policy(BEST_GAMMA),
         "fixed 1 tick":  lambda obs: np.array([-1.0, -1.0], dtype=np.float32),
         "fixed 2 ticks": lambda obs: np.array([-0.5, -0.5], dtype=np.float32),
         "random":        lambda obs: env.action_space.sample(),
