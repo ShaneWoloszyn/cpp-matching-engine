@@ -42,8 +42,9 @@ class Quoter:
             if self.live[e.order_id][1] == 0:
                 del self.live[e.order_id]
 
-    def requote(self, engine, mid, t):
-        """Cancel live quotes and post new ones around `mid`. Returns all events."""
+    def requote(self, engine, mid, t, bid_dist=None, ask_dist=None):
+        """Cancel live quotes and post new ones around `mid`. Returns all events.
+        Distances default to half_spread; they may be fractional (env actions)."""
         evts = []
         for oid in list(self.live):
             out = engine.cancel(oid, t)
@@ -51,8 +52,8 @@ class Quoter:
             evts += out
         self.live.clear()
 
-        bid = math.floor(mid - self.half_spread)
-        ask = math.ceil(mid + self.half_spread)
+        bid = math.floor(mid - (bid_dist or self.half_spread))
+        ask = math.ceil(mid + (ask_dist or self.half_spread))
         for side, price in ((ob.Side.Buy, bid), (ob.Side.Sell, ask)):
             oid = self.next_id
             self.next_id += 1
