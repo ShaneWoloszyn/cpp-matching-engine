@@ -30,7 +30,7 @@ namespace orderbook {
     enum class TimeInForce : std::uint8_t {
         GTC,   // good til cancelled
         IOC,   // immediate or cancel
-        FOK,   // fill or cill
+        FOK,   // fill or kill
         Day,   // cancel at end of session
     };
 
@@ -46,7 +46,7 @@ namespace orderbook {
     };
 
 
-    // engin events
+    // engine events
     enum class EventType : std::uint8_t {
         Ack,           // order accepted and resting
         Fill,          // a full or partial execution
@@ -89,7 +89,7 @@ namespace orderbook {
 
         // Non-copyable: the engine owns mutable state with internal pointers
         // (list iterators in the locator hashmap). Copying would invalidate them.
-        // Move is also disabled in v1 for the same reason; we'll revisit in Step 3.
+        // Move is also disabled for the same reason.
         Engine(const Engine&)            = delete;
         Engine& operator=(const Engine&) = delete;
         Engine(Engine&&)                 = delete;

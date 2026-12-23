@@ -94,7 +94,7 @@ def main(half_spread=HALF_SPREAD):
         next_id += 1
         mm.on_events(evts)
         track_traders(evts, resting, counts)
-        counts["Cancel"] += maybe_cancel(engine, rng, resting, t)
+        counts["Cancel"] += maybe_cancel(engine, resting, t)
 
         mid = get_mid(engine) or last_mid
         log["mid"].append(mid)

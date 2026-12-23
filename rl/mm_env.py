@@ -63,7 +63,7 @@ class MarketMakingEnv(gym.Env):
             self.next_id += 1
             self.mm.on_events(evts)
             track_traders(evts, self.resting, self.counts)
-            maybe_cancel(self.engine, self.rng, self.resting, self.t)
+            maybe_cancel(self.engine, self.resting, self.t)
 
         # 3. score it
         mid = self._mid()

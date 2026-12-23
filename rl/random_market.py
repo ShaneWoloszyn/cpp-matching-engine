@@ -57,7 +57,7 @@ def make_order(rng, mid, order_id, t):
                        quantity=qty, timestamp=t)
 
 
-def maybe_cancel(engine, rng, resting, t):
+def maybe_cancel(engine, resting, t):
     """Cancel the oldest trader orders while more than MAX_RESTING are on the book.
     Returns how many were cancelled."""
     n = 0
@@ -105,7 +105,7 @@ def main():
         next_id += 1
 
         track_traders(engine.submit(order), resting, counts)
-        counts["Cancel"] += maybe_cancel(engine, rng, resting, t)
+        counts["Cancel"] += maybe_cancel(engine, resting, t)
         mids.append(get_mid(engine))
 
     engine.assert_invariants()
