@@ -1,7 +1,7 @@
 """
 Random-trader market simulation on the orderbook engine.
 
-Run from the repo root:  python tests/random_market.py
+Run from the repo root:  python rl/random_market.py
 (the compiled orderbook .pyd sits next to this file, so the import just works)
 """
 import random

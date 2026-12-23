@@ -4,7 +4,7 @@ Fixed-spread market maker on top of the random-trader market.
 Every REQUOTE_EVERY steps: cancel our quotes, post a bid at mid - HALF_SPREAD
 and an ask at mid + HALF_SPREAD. Cash and inventory come only from our fills.
 
-Run from the repo root:  python tests/fixed_spread_mm.py
+Run from the repo root:  python rl/fixed_spread_mm.py
 """
 import math
 import random

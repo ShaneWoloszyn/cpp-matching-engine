@@ -43,7 +43,8 @@ pybind11_add_module(orderbook bindings/bindings.cpp)
 target_link_libraries(orderbook PRIVATE engine)
 
 # ---------------------------------------------------------------------------
-# Install the Python extension next to the tests directory so pytest can
+# Install the Python extension into tests/ and rl/ so pytest and the RL scripts can
 # find it without PYTHONPATH gymnastics.
 # ---------------------------------------------------------------------------
 install(TARGETS orderbook DESTINATION ${CMAKE_SOURCE_DIR}/tests)
+install(TARGETS orderbook DESTINATION ${CMAKE_SOURCE_DIR}/rl)

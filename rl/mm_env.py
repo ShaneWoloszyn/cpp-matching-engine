@@ -2,7 +2,7 @@
 Gymnasium env: an agent picks its bid and ask distances from mid every
 STEPS_PER_ACTION market steps, on top of the random-trader market.
 
-Run from the repo root:  python tests/mm_env.py   (runs env checks + baselines)
+Run from the repo root:  python rl/mm_env.py   (runs env checks + baselines)
 """
 import random
 
